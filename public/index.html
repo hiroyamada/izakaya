@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍶居酒屋注文</title>
+<style>
+  :root { --bg:#14110f; --panel:#1f1a17; --fg:#f4ede4; --muted:#8c8178; --accent:#f2a33a; --red:#e5484d; --ok:#5fd38d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; flex-wrap:wrap; gap:12px 16px; padding:14px 24px; background:#0e0c0b; position:sticky; top:0; z-index:20; }
+  #dev { display:none; align-items:center; flex-wrap:wrap; gap:8px 14px; flex-basis:100%; }
+  body.debug #dev { display:flex; }
+  #dev input[type=text] { width:200px; background:#1b1715; color:inherit; border:1px solid #444; border-radius:6px; padding:4px 8px; }
+  #dev button { font-size:14px; padding:4px 12px; }
+  #menuBtn[aria-pressed=true] { background:#5a4a3a; box-shadow:inset 0 0 0 2px var(--accent); }
+  #menuSec[hidden] { display:none; }
+  #menuList h3 { margin:16px 0 6px; font-size:16px; color:var(--accent); font-weight:600; }
+  #menuList h3:first-child { margin-top:0; }
+  #menuList ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  #menuList li { font-size:18px; padding:4px 12px; border-radius:999px; background:#2a231f; color:#cfc5ba; }
+  #menuList li.incart { background:var(--accent); color:#1a1209; font-weight:700; }
+  header h1 { font-size:22px; margin:0 auto 0 0; letter-spacing:.05em; }
+  button { font:inherit; font-size:20px; padding:10px 22px; border-radius:10px; border:0; background:#3a312b; color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); color:#1a1209; font-weight:700; }
+  button:disabled { opacity:.4; }
+  .rec { width:22px; height:22px; border-radius:50%; background:#444; }
+  .rec.on { background:var(--red); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  .badge { font-size:14px; padding:4px 10px; border-radius:6px; background:#3a312b; color:var(--muted); }
+  .badge.mock { background:#7a2530; color:#fff; }
+  main { flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:20px; padding:20px 24px; min-height:0; }
+  section { background:var(--panel); border-radius:16px; padding:20px 28px; overflow:auto; min-height:0; }
+  section h2 { margin:0 0 12px; font-size:18px; color:var(--muted); font-weight:500; display:flex; justify-content:space-between; }
+  #transcript { font-size:44px; line-height:1.5; }
+  #transcript .final { color:var(--fg); }
+  #transcript .interim { color:#8d8379; }
+  #orders { list-style:none; margin:0; padding:0; }
+  #orders li { display:flex; justify-content:space-between; font-size:44px; padding:8px 0; border-bottom:1px solid #2e2722; }
+  #orders li .qty { color:var(--accent); font-weight:700; min-width:3em; text-align:right; }
+  #orders li.dim { opacity:.45; }
+  #orders li.enter { animation:slidein .2s ease-out; }
+  #orders li.bump .qty { animation:bump .6s ease-out; }
+  #orders li.leaving { text-decoration:line-through; color:var(--muted); animation:fadeout .5s .35s forwards; }
+  @keyframes slidein { from { transform:translateX(60px); opacity:0; } to { transform:none; opacity:1; } }
+  @keyframes bump { 0% { background:#f2a33a66; } 100% { background:transparent; } }
+  @keyframes fadeout { to { opacity:0; height:0; padding:0; } }
+  #count { font-size:20px; color:var(--muted); }
+  #debug { background:#0e0c0b; padding:10px 24px; font-size:14px; font-family:ui-monospace,monospace; color:#b8aea4; max-height:32vh; overflow:auto; display:none; }
+  #debug.show { display:block; }
+  #debug table { border-collapse:collapse; margin-top:6px; }
+  #debug td, #debug th { padding:1px 10px; text-align:left; }
+  label.opt { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+  #msg { color:#ffb4b4; font-size:16px; }
+  @media (min-width:900px) { main.menu-open { grid-template-columns: 1fr 1fr 1fr; } main.menu-open #transcript, main.menu-open #orders li { font-size:34px; } }
+  @media (max-width:899px) {
+    body { height:auto; min-height:100vh; display:block; }
+    header { padding:10px 14px; gap:8px 10px; } header h1 { font-size:18px; flex-basis:100%; margin:0; }
+    button { font-size:15px; padding:8px 10px; } .rec { width:16px; height:16px; }
+    main { display:flex; flex-direction:column; padding:12px 14px; gap:12px; }
+    section { padding:14px 16px; overflow:visible; }
+    #transcript { font-size:28px; } #orders li { font-size:28px; }
+    #msg { flex-basis:100%; order:5; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍶居酒屋注文</h1>
+  <span id="msg"></span>
+  <span class="rec" id="rec"></span>
+  <button id="mic" class="primary">マイク開始</button>
+  <button id="reset">リセット</button>
+  <button id="menuBtn" aria-pressed="false">メニューを見る</button>
+  <div id="dev">
+    <span id="modeBadge" class="badge"></span>
+    <label class="opt">ASR <select id="asr"><option value="chrome">Chrome</option><option value="soniox">Soniox</option></select></label>
+    <span id="sxStatus" class="badge" style="display:none"></span>
+    <label class="opt"><input type="checkbox" id="dimOpt" checked> 低確率を薄く</label>
+    <label class="opt"><input type="checkbox" id="dbgOpt"> デバッグ</label>
+    <label class="opt" id="provLabel"><input type="checkbox" id="provOpt" checked> 仮表示</label>
+    <label class="opt" id="earlyLabel"><input type="checkbox" id="earlyOpt" checked> 早期確定</label>
+    <button id="copyLog">ログをコピー</button>
+    <input id="note" type="text" placeholder="メモ（期待した注文など）">
+  </div>
+</header>
+<div id="doneOverlay" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(10,30,15,.92);flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:28px">
+  <div style="width:140px;height:140px;border-radius:50%;background:#2ecc71;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="90" height="90" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <div style="font-size:34px;font-weight:700">ご注文を承りました</div>
+  <ul id="doneList" style="list-style:none;padding:0;margin:0;text-align:center;line-height:1.6"></ul>
+</div>
+<main>
+  <section id="orderSec"><h2>ご注文 <span id="count"></span></h2><ul id="orders"></ul></section>
+  <section id="heardSec"><h2>聞き取り</h2><div id="transcript"><span class="final"></span><span class="interim"></span></div></section>
+  <section id="menuSec" hidden><h2>メニュー</h2><div id="menuList"></div></section>
+</main>
+<div id="debug">
+  <div id="dbgStats"></div>
+  <div id="saveNote"></div>
+  <table id="dbgTable"></table>
+</div>
+
+<script type="module">
+import { Stabilizer, RequestScheduler } from "/pipeline.js";
+import { OpsEngine } from "/ops.js";
+import { CartEngine } from "/cart.js";
+import { SonioxState, SonioxClient, buildStartConfig, pctile } from "/soniox.js";
+
+const $ = (id) => document.getElementById(id);
+const { config: CFG, menuCount, mock, model, endpoint, estimator, opsReplace, menu: MENU_NAMES, soniox: SX } = await (await fetch("/api/config")).json();
+const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
+document.body.classList.toggle("debug", DEBUG);
+const OPS = estimator === "ops";
+const CART = estimator === "cart";
+$("modeBadge").textContent = (mock ? "MOCK（偽のJev・配線確認用）" : `${model} @ ${endpoint}`) + (OPS ? ` / ops${opsReplace ? "+置換" : ""}` : "") + (CART ? " / cart" : "");
+if (mock) $("modeBadge").classList.add("mock");
+$("count").textContent = `メニュー ${menuCount} 品`;
+
+const stab = new Stabilizer(CFG);
+const sched = new RequestScheduler(CFG);
+let finalText = "", interimText = "", recording = false, wantRestart = false;
+let asrMode = "chrome", sx = null, sxStatus = "idle", sxDetail = "";
+const sstate = new SonioxState();
+let epoch = 0; // リセットのたびに増やす。古い epoch の応答・エラーは無視する
+let lastSentTranscript = "", wakeTimer = null, settleTimer = null;
+const stats = { requests: 0, latency: 0, tokens: 0, cost: 0, lastItems: [] };
+const rendered = new Map(); // id -> {li, qty}
+
+const fullText = () => finalText + interimText;
+
+// ---------- 推定リクエスト ----------
+function schedule() {
+  clearTimeout(wakeTimer);
+  const r = sched.poll(performance.now());
+  if (r) { fire(r); schedule(); return; }
+  const w = sched.nextWake();
+  if (w != null) wakeTimer = setTimeout(schedule, Math.max(0, w - performance.now()));
+}
+async function fire({ seq, text }) {
+  const t0 = performance.now();
+  const ep = epoch;
+  try {
+    const res = await fetch("/api/estimate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ transcript: text }) });
+    const data = await res.json();
+    if (ep !== epoch) return;
+    if (!res.ok) throw new Error(data.error || res.status);
+    stats.requests++; stats.latency = Math.round(performance.now() - t0);
+    stats.tokens += data.usage?.input_tokens ?? 0;
+    stats.cost += data.usage?.cost ?? ((data.usage?.input_tokens ?? 0) * CFG.PRICE_PER_M_INPUT_USD) / 1e6;
+    if (sched.complete(seq)) { // 古い応答は捨てる
+      $("msg").textContent = "";
+      stats.lastItems = data.items ?? [];
+      stab.apply(stats.lastItems);
+      render();
+    }
+  } catch (e) {
+    if (ep !== epoch) return;
+    sched.complete(seq);
+    $("msg").textContent = "推定エラー: " + e.message;
+  }
+  renderDebug();
+  schedule();
+  armSettle();
+}
+function onTranscriptChanged() {
+  if (CART) return; // cart: interim は表示のみ。確定セグメントだけ送る
+  if (OPS) { engine.setText(fullText(), performance.now()); opsPump(); return; }
+  if (!fullText().trim()) return;
+  sched.offer(fullText());
+  schedule();
+  armSettle();
+}
+// 発話が止まったとき、連続判定待ちの品目があれば同じ状態を再送して確定させる
+function armSettle() {
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    if (stab.hasPending && sched.inflight === 0 && fullText().trim()) { sched.offerForce(fullText()); schedule(); }
+  }, CFG.SETTLE_MS);
+}
+
+// ---------- ops モード（差分オペレーション方式）----------
+const names = new Map((MENU_NAMES ?? []).map((m) => [m.id, m.name]));
+const opsOrder = new Map(); // 初出順（並べ替えない）
+const opsLog = { last: null };
+const engine = new OpsEngine(CFG, (req) => fireOp(req));
+let opsTimer = null;
+function opsPump() {
+  clearTimeout(opsTimer);
+  engine.tick(performance.now());
+  renderOps();
+  const w = engine.nextWake();
+  if (w != null) opsTimer = setTimeout(opsPump, Math.max(0, w - performance.now()));
+}
+async function fireOp(req) {
+  const t0 = performance.now();
+  const ep = epoch;
+  try {
+    const res = await fetch("/api/op", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tail: req.text }) });
+    const d = await res.json();
+    if (ep !== epoch) return;
+    if (!res.ok) { engine.onError(req.id, { status: res.status, retryAfterMs: d.retryAfterMs }, performance.now()); throw new Error(d.error || res.status); }
+    stats.requests++; stats.latency = Math.round(performance.now() - t0);
+    stats.tokens += d.usage?.input_tokens ?? 0;
+    stats.cost += d.usage?.cost ?? ((d.usage?.input_tokens ?? 0) * CFG.PRICE_PER_M_INPUT_USD) / 1e6;
+    opsLog.last = { tail: req.text, kind: req.kind, op: d.op, item: d.item, qty: d.qty, from: d.from, complete: d.complete };
+    engine.onResponse(req.id, { complete: d.complete, op: d.op, item: d.item, qty: d.qty, from: d.from }, performance.now());
+    $("msg").textContent = "";
+  } catch (e) {
+    if (ep !== epoch) return;
+    if (!String(e.message).includes("rate")) engine.onError(req.id, {}, performance.now());
+    $("msg").textContent = "推定エラー: " + e.message;
+  }
+  opsPump(); renderDebug();
+}
+function renderOps() {
+  const list = [];
+  for (const [id, qty] of engine.cart) {
+    if (!opsOrder.has(id)) opsOrder.set(id, opsOrder.size);
+    list.push({ id, name: names.get(id) ?? id, qty, prob: 1, order: opsOrder.get(id) });
+  }
+  renderList(list.sort((a, b) => a.order - b.order));
+  renderTranscript();
+}
+
+// ---------- cart モード（今の注文 + ASR確定セグメント単位）----------
+const cengine = new CartEngine(CFG, (req) => fireCart(req));
+cengine.aliases = new Map((MENU_NAMES ?? []).map((m) => [m.id, [m.name, ...(m.aliases ?? [])]])); // 断片の再結合（「レモン」|「サワー」）用
+const segLog = []; // セッションのログ: final / send / answer / commit
+const stamp = () => new Date().toISOString().slice(11, 23);
+const logSeg = (o) => { segLog.push({ at: stamp(), ms: Math.round(performance.now()), ...o }); };
+let seenEvents = 0, prevCart = new Map();
+const cartStr = (m) => [...m].map(([id, q]) => `${names.get(id) ?? id}×${q}`).join("、") || "なし";
+function diffCart(a, b) {
+  const out = [];
+  for (const [id, q] of b) if (a.get(id) !== q) out.push(a.has(id) ? `${names.get(id) ?? id} ${a.get(id)}→${q}` : `+${names.get(id) ?? id}×${q}`);
+  for (const [id, q] of a) if (!b.has(id)) out.push(`-${names.get(id) ?? id}`);
+  return out.join(" / ") || "変化なし";
+}
+function syncCommits() {
+  while (seenEvents < cengine.events.length) {
+    const ev = cengine.events[seenEvents++];
+    logSeg({ kind: "commit", text: ev.text, viaSpec: ev.viaSpec, early: !!ev.early, rollback: !!ev.rollback, finalToCommitMs: Math.round(performance.now() - ev.finalAt), diff: ev.rollback ? "ロールバック → " + diffCart(prevCart, ev.cart) : diffCart(prevCart, ev.cart), cart: [...ev.cart], ans: ev.ans });
+    prevCart = new Map(ev.cart);
+  }
+}
+async function fireCart(req) {
+  const t0 = performance.now();
+  const ep = epoch;
+  logSeg({ kind: "send", spec: req.spec, id: req.id, text: req.text, cart: req.cart, processed: req.processed });
+  try {
+    const res = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: req.cart, processed: req.processed, text: req.text, spec: req.spec }) });
+    const d = await res.json();
+    if (ep !== epoch) return;
+    if (!res.ok) throw new Error(d.error || res.status);
+    stats.requests++; stats.latency = Math.round(performance.now() - t0);
+    stats.tokens += d.usage?.input_tokens ?? 0;
+    stats.cost += d.usage?.cost ?? ((d.usage?.input_tokens ?? 0) * CFG.PRICE_PER_M_INPUT_USD) / 1e6;
+    opsLog.last = { text: req.text, ans: d.ans };
+    logSeg({ kind: "answer", spec: req.spec, id: req.id, text: req.text, latencyMs: stats.latency, ans: d.ans });
+    cengine.onResponse(req.id, d.ans, performance.now());
+    syncCommits(); armEarly();
+    $("msg").textContent = "";
+  } catch (e) {
+    if (ep !== epoch) return;
+    $("msg").textContent = "推定エラー: " + e.message;
+    logSeg({ kind: "error", id: req.id, spec: req.spec, message: String(e.message) });
+    cengine.onError(req.id, performance.now());
+    syncCommits();
+  }
+  renderCart(); renderDebug();
+}
+function renderCart() {
+  const prov = $("provOpt").checked ? cengine.provisional : null; // 仮表示: 最新の投機結果（薄く表示、確定は final のときだけ）
+  const src = prov ?? cengine.cart;
+  const list = [];
+  for (const [id, qty] of src) {
+    if (!opsOrder.has(id)) opsOrder.set(id, opsOrder.size);
+    list.push({ id, name: names.get(id) ?? id, qty, prob: 1, prov: !!prov && cengine.cart.get(id) !== qty, order: opsOrder.get(id) });
+  }
+  renderList(list.sort((a, b) => a.order - b.order));
+  if (!$("menuSec").hidden) renderMenu();
+  renderTranscript();
+}
+$("copyLog").onclick = async () => {
+  const text = JSON.stringify({ exportedAt: new Date().toISOString(), model, estimator, cart: [...cengine.cart], processed: cengine.processed, log: segLog }, null, 1);
+  try { await navigator.clipboard.writeText(text); $("msg").textContent = `ログをコピーしました（${segLog.length}件）`; } catch (e) { $("msg").textContent = "コピー失敗: " + e.message; }
+};
+// ---------- セッションログの自動保存（/api/session-log） ----------
+let savedLen = 0; // 最後に保存した時点の segLog 件数。新しい記録が無ければ保存しない
+const hasContent = () => segLog.length > savedLen && segLog.some((x) => x.kind === "commit" || x.kind === "final");
+function sessionPayload(reason) {
+  const config = { estimator, model, ...Object.fromEntries(Object.entries(CFG).filter(([k]) => k.startsWith("CART_") || k.startsWith("SONIOX_"))),
+    toggles: { dim: $("dimOpt").checked, prov: $("provOpt").checked, early: $("earlyOpt").checked, debug: $("dbgOpt").checked } };
+  return { exportedAt: new Date().toISOString(), reason, asr: asrMode, note: $("note").value, config, model, estimator, cart: [...cengine.cart], processed: cengine.processed, log: segLog.slice() };
+}
+function saveSession(reason, beacon = false) {
+  if (!hasContent()) return;
+  const body = JSON.stringify(sessionPayload(reason));
+  savedLen = segLog.length; $("note").value = "";
+  if (beacon) { try { navigator.sendBeacon("/api/session-log", new Blob([body], { type: "text/plain" })); } catch {} return; }
+  fetch("/api/session-log", { method: "POST", headers: { "content-type": "application/json" }, body }) // UI は待たない
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); $("saveNote").textContent = ""; })
+    .catch((e) => { $("saveNote").textContent = "ログ保存に失敗: " + e.message; });
+}
+addEventListener("pagehide", () => saveSession("unload", true));
+
+// ---------- 注文確定（「以上で」「一旦それで」など） ----------
+let orderDoneBusy = false, ignoreSx = false;
+function stopMic() { // Chrome / Soniox 共通。遅れて届く結果は無視する
+  if (!recording) return;
+  wantRestart = false; clearTimeout(sxFinTimer);
+  if (asrMode === "soniox") { ignoreSx = true; try { sx?.stop(); } catch {} }
+  else { recGen++; try { rec?.abort(); } catch {} rec = null; } // 世代を進めて古い onresult を捨て、次回は新しいインスタンスで開始
+  setRecording(false);
+}
+function finishOrder() {
+  if (orderDoneBusy) return;
+  if (cengine.pending || cengine.queue.length) { setTimeout(finishOrder, 100); return; } // 同じ発話の注文/訂正を先に適用
+  orderDoneBusy = true;
+  const items = [...cengine.cart].map(([id, qty]) => ({ id, name: names.get(id) ?? id, qty }));
+  const transcript = finalText + interimText || cengine.processed;
+  if (items.length) {
+    saveSession("order"); // 注文確定時のログ（reset 時の重複保存はしない）
+    fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: items, transcript, asr: asrMode }) })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); })
+      .catch((e) => { $("saveNote").textContent = "注文の送信に失敗: " + e.message; });
+  }
+  stopMic();
+  segLog.length = 0; savedLen = 0; // この注文は保存済み。リセットで重複保存しない
+  resetAll();
+  if (items.length) {
+    $("doneList").replaceChildren(...items.map((i) => { const li = document.createElement("li"); li.textContent = `${i.name} × ${i.qty}`; return li; }));
+    $("doneOverlay").style.display = "flex";
+    setTimeout(() => { $("doneOverlay").style.display = "none"; orderDoneBusy = false; }, 3000);
+  } else orderDoneBusy = false;
+}
+cengine.onDone = () => { setTimeout(finishOrder, 0); };
+let earlyTimer = null;
+function armEarly() { // 早期確定: interim が安定する時刻に tick する
+  clearTimeout(earlyTimer);
+  const w = cengine.nextWake();
+  if (w != null) earlyTimer = setTimeout(() => { cengine.tick(performance.now()); syncCommits(); renderCart(); renderDebug(); armEarly(); }, Math.max(0, w - performance.now()));
+}
+if (CART) {
+  $("provOpt").onchange = renderCart;
+  $("earlyOpt").checked = CFG.CART_EARLY_COMMIT !== false; cengine.earlyOn = $("earlyOpt").checked;
+  $("earlyOpt").onchange = () => { cengine.earlyOn = $("earlyOpt").checked; armEarly(); };
+}
+
+// ---------- 描画 ----------
+function render() { renderList(stab.list()); }
+function renderList(list) {
+  const ids = new Set(list.map((d) => d.id));
+  const ul = $("orders");
+  for (const [id, r] of rendered) {
+    if (!ids.has(id) && !r.li.classList.contains("leaving")) {
+      r.li.classList.add("leaving"); r.li.addEventListener("animationend", (e) => { if (e.animationName === "fadeout") r.li.remove(); });
+      rendered.delete(id);
+    }
+  }
+  for (const d of list) {
+    let r = rendered.get(d.id);
+    if (!r) {
+      const li = document.createElement("li"); li.className = "enter";
+      li.innerHTML = `<span class="name"></span><span class="qty"></span>`;
+      li.querySelector(".name").textContent = d.name;
+      ul.appendChild(li); r = { li, qty: null }; rendered.set(d.id, r);
+    }
+    const q = r.li.querySelector(".qty");
+    if (r.qty !== d.qty) {
+      q.textContent = `× ${d.qty}`;
+      if (r.qty !== null) { r.li.classList.remove("bump"); void r.li.offsetWidth; r.li.classList.add("bump"); }
+      r.qty = d.qty;
+    }
+    r.li.classList.toggle("dim", !!d.prov || ($("dimOpt").checked && d.prob < CFG.DIM_BELOW));
+  }
+  // 順序は初出順のまま（DOM追加順＝表示順。並べ替えない）
+}
+function renderTranscript() {
+  const el = $("transcript");
+  if (CART) { // 処理済み（適用済み。早期確定した interim 部分を含む）は灰色＋下線、未処理は通常色
+    const full = finalText + interimText, n = Math.min(cengine.processed.length, full.length);
+    const grey = (t) => { const e = document.createElement("span"); e.style.cssText = "color:#999;text-decoration:underline"; e.textContent = t; return e; };
+    const fin = finalText.length, nodes = [];
+    if (n <= fin) { nodes.push(grey(finalText.slice(0, n)), document.createTextNode(finalText.slice(n))); el.querySelector(".interim").replaceChildren(document.createTextNode(interimText)); }
+    else { nodes.push(grey(finalText)); el.querySelector(".interim").replaceChildren(grey(interimText.slice(0, n - fin)), document.createTextNode(interimText.slice(n - fin))); }
+    el.querySelector(".final").replaceChildren(...nodes);
+    return;
+  }
+  if (OPS && $("dbgOpt").checked) { // 確定位置(committed)までを下線で示す
+    const t = fullText(), c = Math.min(engine.committed, t.length);
+    const done = document.createElement("span"); done.style.textDecoration = "underline"; done.textContent = t.slice(0, c);
+    const rest = document.createElement("span"); rest.textContent = "\u258f" + t.slice(c);
+    el.querySelector(".final").replaceChildren(done, rest); el.querySelector(".interim").textContent = "";
+    return;
+  }
+  el.querySelector(".final").textContent = finalText;
+  el.querySelector(".interim").textContent = interimText;
+}
+function sxLine() {
+  if (asrMode !== "soniox") return "";
+  const l = sstate.lat.map((x) => x.latencyMs), last = sstate.lat[sstate.lat.length - 1];
+  return `[Soniox ${sxStatus}${sxDetail ? " " + sxDetail : ""}] 確定トークン ${l.length} | 確定遅延 中央値 ${l.length ? Math.round(pctile(l, 0.5)) : "-"}ms p90 ${l.length ? Math.round(pctile(l, 0.9)) : "-"}ms${last ? ` (直近「${last.text}」${Math.round(last.latencyMs)}ms)` : ""} | エンドポイント ${sstate.boundaries.filter((b) => b.kind === "endpoint").length} | 送信音声 ${sx ? Math.round(sx.audioMs) : 0}ms  `;
+}
+function renderDebug() {
+  if (!$("dbgOpt").checked) return;
+  if (CART) {
+    const l = opsLog.last;
+    $("dbgStats").textContent = sxLine() + `[cart] 処理済み ${cengine.processed.length}/${finalText.length}字 | 待ち ${cengine.queue.length + (cengine.pending ? 1 : 0)} | 最終レイテンシ ${stats.latency}ms | リクエスト ${stats.requests} | 入力トークン ${stats.tokens} | $${stats.cost.toFixed(5)}`;
+    const rows = segLog.filter((x) => x.kind === "commit").slice(-12).reverse();
+    $("dbgTable").innerHTML = "<tr><th>時刻</th><th>確定セグメント</th><th>経路</th><th>final→反映</th><th>カートの差分</th></tr>" +
+      rows.map((x) => `<tr><td>${x.at}</td><td>「${x.text}」</td><td>${x.rollback ? "ロールバック" : x.early ? "早期確定" : x.viaSpec ? "投機" : "通常"}</td><td>${x.early ? "(final前)" : x.finalToCommitMs + "ms"}</td><td>${x.diff}</td></tr>`).join("") +
+      "<tr><th>直近の応答</th><td colspan=4>" + (l ? `「${l.text}」 new1=${l.ans.new1.item}x${l.ans.new1.qty} new2=${l.ans.new2.item}x${l.ans.new2.qty} new3=${l.ans.new3.item}x${l.ans.new3.qty} fix=${l.ans.fix.kind} ${l.ans.fix.target} q=${l.ans.fix.qty} to=${l.ans.fix.to}` : "-") + "</td></tr>";
+    return;
+  }
+  if (OPS) {
+    const l = opsLog.last, lo = engine.lastOp;
+    $("dbgStats").textContent = sxLine() + `[ops${opsReplace ? "+置換" : ""}] 確定位置 ${engine.committed}/${fullText().length} | in-flight ${engine.inflight} | 最終レイテンシ ${stats.latency}ms | リクエスト ${stats.requests} | 入力トークン ${stats.tokens} | $${stats.cost.toFixed(5)}`;
+    $("dbgTable").innerHTML = "<tr><th>直近の応答</th><td>" + (l ? `[${l.kind}] 「${l.tail}」 → ${l.op} ${names.get(l.item) ?? l.item ?? "-"} x${l.qty ?? "-"}${l.from ? " from " + (names.get(l.from) ?? l.from) : ""} complete=${(+l.complete).toFixed(2)}` : "-") +
+      "</td></tr><tr><th>最後に適用した操作</th><td>" + (lo ? `${lo.op} ${names.get(lo.item) ?? lo.item ?? "-"} x${lo.qty ?? "-"}` : "-") + "</td></tr>";
+    renderTranscript();
+    return;
+  }
+  $("dbgStats").textContent = sxLine() + `最終レイテンシ ${stats.latency}ms | リクエスト数 ${stats.requests} | 累計入力トークン ${stats.tokens} | 累計コスト $${stats.cost.toFixed(5)} | ${mock ? "MOCK" : model}`;
+  const rows = stats.lastItems.filter((i) => i.men >= 0.1 || i.qty !== 0).sort((a, b) => b.men - a.men).slice(0, 15);
+  $("dbgTable").innerHTML = "<tr><th>品目</th><th>men</th><th>個数</th><th>確率</th><th>P(0)</th><th>判定</th></tr>" +
+    rows.map((i) => `<tr><td>${i.name}</td><td>${i.men}</td><td>${i.qty}</td><td>${i.qtyProb}</td><td>${i.p0}</td><td>${i.positive ? "◯" : ""}</td></tr>`).join("");
+}
+$("dbgOpt").onchange = () => { $("debug").classList.toggle("show", $("dbgOpt").checked); renderDebug(); };
+$("dimOpt").onchange = render;
+
+// ---------- 音声認識 (Web Speech API) ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recGen = 0;
+function setupRec() {
+  const gen = ++recGen, r0 = new SR();
+  rec = r0;
+  r0.lang = "ja-JP"; r0.interimResults = true; r0.continuous = true;
+  r0.onresult = (e) => {
+    if (gen !== recGen) return; // リセット前のセッションの遅れた結果は捨てる
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) { // resultIndex 以降だけ（それ以前は確定済みで取り込み済み）
+      const r = e.results[i];
+      if (r.isFinal) { finalText += r[0].transcript; if (CART) { logSeg({ kind: "final", text: r[0].transcript }); cengine.addSegment(r[0].transcript, performance.now()); syncCommits(); } } else interim += r[0].transcript;
+    }
+    interimText = interim;
+    if (CART && interim) { cengine.onInterim(interim, performance.now()); armEarly(); } // 投機送信・早期確定の安定待ち（確定は安定した答えがあるときと final）
+    renderTranscript();
+    if (CART) renderCart();
+    onTranscriptChanged();
+  };
+  r0.onerror = (e) => { if (gen !== recGen) return; if (e.error !== "no-speech" && e.error !== "aborted") $("msg").textContent = "音声認識エラー: " + e.error; };
+  r0.onend = () => { if (gen !== recGen) return; if (wantRestart) { try { r0.start(); } catch {} } else setRecording(false); };
+}
+function setRecording(on) { recording = on; $("rec").classList.toggle("on", on); $("mic").textContent = on ? "マイク停止" : "マイク開始"; }
+// ---------- 音声認識 (Soniox) ----------
+function setSxStatus(s, d) {
+  sxStatus = s; sxDetail = d ?? "";
+  const b = $("sxStatus"); b.style.display = asrMode === "soniox" ? "" : "none";
+  b.textContent = "Soniox: " + s + (d ? " (" + d + ")" : ""); b.classList.toggle("mock", s === "error");
+  if (s === "error" && d) $("msg").textContent = "Soniox エラー: " + d;
+  renderDebug();
+}
+let sxFinTimer = null, sxLastSeg = "";
+function armSxFinalize() { // 非確定が STABLE_MS 変化しなければ finalize で区切る（<fin> が来て確定セグメントになる）
+  const ms = CFG.SONIOX_FINALIZE_STABLE_MS;
+  if (ms == null || !sstate.nonFinal.trim() || (CFG.SONIOX_FINALIZE_NEED_PUNCT && !/[、。，．！？!?,.]\s*$/.test(sstate.nonFinal))) { clearTimeout(sxFinTimer); sxLastSeg = ""; return; }
+  if (sstate.segmentText === sxLastSeg) return; // 変化なし（定期メッセージ）では再設定しない
+  sxLastSeg = sstate.segmentText; clearTimeout(sxFinTimer);
+  sxFinTimer = setTimeout(() => { sx?.finalize(); }, ms);
+}
+function onSonioxMessage(msg, audioMs) {
+  if (ignoreSx) return;
+  const now = performance.now();
+  const r = sstate.feed(msg, audioMs);
+  armSxFinalize();
+  // 確定トークンは即 finalText へ、非確定は interim（Chrome の final / interim と同じ扱い）
+  for (const t of r.finals) finalText += t.text;
+  interimText = sstate.nonFinal;
+  if (CART) {
+    for (const seg of r.segments) { logSeg({ kind: "final", src: "soniox-" + seg.kind, text: seg.text }); cengine.addSegment(seg.text, now); }
+    syncCommits();
+    if (sstate.segmentText) cengine.onInterim(sstate.segmentText, now); // 確定+非確定の全体。安定すれば早期確定（STABLE_MS）
+    armEarly();
+  }
+  renderTranscript();
+  if (CART) renderCart();
+  onTranscriptChanged();
+  renderDebug();
+}
+function sxNew() {
+  return new SonioxClient({ cfg: CFG, terms: SX.terms, onMessage: onSonioxMessage, onStatus: setSxStatus, getStartConfig: (k) => buildStartConfig(k, CFG, SX.terms) });
+}
+$("asr").onchange = () => {
+  if (recording) { $("asr").value = asrMode; $("msg").textContent = "ASR を切り替えるには先にマイクを停止してください"; return; }
+  asrMode = $("asr").value; $("sxStatus").style.display = asrMode === "soniox" ? "" : "none";
+  if (asrMode === "soniox" && !SX.configured) $("msg").textContent = "SONIOX_API_KEY が未設定です（.env に本物のキーを入れてサーバーを再起動）";
+  renderDebug();
+};
+async function micSoniox() {
+  if (recording) {
+    wantRestart = false; clearTimeout(sxFinTimer); sx?.stop(); setRecording(false);
+    if (OPS) { engine.finish(performance.now()); opsPump(); }
+    return;
+  }
+  ignoreSx = false; sx = sxNew(); sstate.reset();
+  try { await sx.start(); setRecording(true); } catch (e) { $("msg").textContent = "Soniox 開始失敗: " + (e.message ?? e); }
+}
+$("mic").onclick = () => {
+  if (!recording) saveSession("start");
+  if (asrMode === "soniox") return micSoniox();
+  if (!SR) { $("msg").textContent = "このブラウザは Web Speech API 非対応です。Chrome を使ってください。"; return; }
+  if (recording) { wantRestart = false; rec.stop(); setRecording(false); if (OPS) { engine.finish(performance.now()); opsPump(); } return; }
+  if (!rec) setupRec();
+  wantRestart = true; try { rec.start(); } catch {} setRecording(true);
+};
+function resetAll() {
+  epoch++; // 飛行中・投機の要求の応答はすべて無視される
+  clearTimeout(wakeTimer); clearTimeout(settleTimer); clearTimeout(opsTimer); clearTimeout(earlyTimer);
+  stab.reset(); sched.reset(); stats.lastItems = []; engine.reset(); cengine.reset(); sstate.reset();
+  segLog.length = 0; seenEvents = 0; prevCart = new Map(); opsOrder.clear(); opsLog.last = null;
+  finalText = interimText = "";
+  for (const r of rendered.values()) r.li.remove(); rendered.clear();
+  $("orders").innerHTML = ""; $("msg").textContent = "";
+  renderTranscript(); renderDebug();
+}
+$("reset").onclick = () => {
+  saveSession("reset"); savedLen = 0;
+  resetAll();
+  if (asrMode === "soniox") { if (recording && sx) sx.connect().catch(() => {}); return; } // 新しい Soniox セッション（古い未確定トークンが混ざらない）
+  if (recording && rec) { // 古いセッションを無効化(recGen)してから止め、新しいインスタンスで開始し直す
+    const old = rec; recGen++; try { old.abort(); } catch {}
+    setTimeout(() => { if (!recording) return; setupRec(); try { rec.start(); } catch {} }, 200);
+  }
+};
+// ASR の既定: Soniox が設定済みなら Soniox、無ければ Chrome（?debug=1 のセレクタで切替可）
+if (SX?.configured) { $("asr").value = "soniox"; $("asr").onchange(); }
+else if (!SR) $("msg").textContent = "このブラウザは Web Speech API 非対応です。Chrome で開いてください。";
+// ---------- メニュー表示 ----------
+const CAT_ORDER = ["ドリンク", "焼鳥", "一品", "ご飯もの", "デザート"];
+function renderMenu() {
+  const box = $("menuList"), inCart = new Set(cengine.cart.keys());
+  const groups = new Map(CAT_ORDER.map((c) => [c, []]));
+  for (const m of MENU_NAMES ?? []) { if (!groups.has(m.category)) groups.set(m.category, []); groups.get(m.category).push(m); }
+  box.replaceChildren();
+  for (const [cat, items] of groups) {
+    if (!items.length) continue;
+    const h = document.createElement("h3"); h.textContent = cat; const ul = document.createElement("ul");
+    for (const m of items) { const li = document.createElement("li"); li.textContent = m.name; li.classList.toggle("incart", inCart.has(m.id)); ul.appendChild(li); }
+    box.append(h, ul);
+  }
+}
+if (new URLSearchParams(location.search).has("uitest")) window.__ui = { cengine, renderCart, finish: () => { $("doneOverlay").style.display = "flex"; } }; // スクリーンショット用フック
+$("menuBtn").onclick = () => {
+  const open = $("menuSec").hidden; $("menuSec").hidden = !open; $("menuBtn").setAttribute("aria-pressed", String(open));
+  document.querySelector("main").classList.toggle("menu-open", open);
+  if (open) renderMenu();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "momo_kizoku_tare",
+  "name": "もも貴族焼（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "もも貴族",
+   "貴族焼たれ",
+   "もものたれ",
+   "もも貴族焼たれ",
+   "ももきぞく"
+  ],
+  "description": "もも肉とねぎの串。看板メニュー"
+ },
+ {
+  "id": "momo_kizoku_shio",
+  "name": "もも貴族焼（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "貴族焼塩",
+   "ももの塩",
+   "もも貴族塩",
+   "もも貴族焼塩"
+  ],
+  "description": "もも肉とねぎの串を塩で"
+ },
+ {
+  "id": "momo_kizoku_spice",
+  "name": "もも貴族焼（スパイス）",
+  "category": "焼鳥",
+  "aliases": [
+   "貴族焼スパイス",
+   "もものスパイス",
+   "もも貴族スパイス"
+  ],
+  "description": "もも肉にオニオンと黒胡椒の香辛料"
+ },
+ {
+  "id": "mune_kizoku_tare",
+  "name": "むね貴族焼（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "むね貴族",
+   "むねのたれ",
+   "むね貴族たれ",
+   "ムネ貴族"
+  ],
+  "description": "むね肉とねぎをたれで"
+ },
+ {
+  "id": "mune_kizoku_shio",
+  "name": "むね貴族焼（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "むねの塩",
+   "むね貴族塩",
+   "ムネ貴族塩"
+  ],
+  "description": "むね肉とねぎを塩で"
+ },
+ {
+  "id": "mune_kizoku_spice",
+  "name": "むね貴族焼（スパイス）",
+  "category": "焼鳥",
+  "aliases": [
+   "むねのスパイス",
+   "むね貴族スパイス"
+  ],
+  "description": "むね肉にスパイス"
+ },
+ {
+  "id": "chikarakobu_tare",
+  "name": "ちからこぶ（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "ちからこぶたれ",
+   "力こぶたれ",
+   "ちからこぶ"
+  ],
+  "description": "辛味噌のアクセントが効いた肉厚の串"
+ },
+ {
+  "id": "chikarakobu_shio",
+  "name": "ちからこぶ（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "ちからこぶ塩",
+   "力こぶ塩"
+  ],
+  "description": "柚子胡椒で食べる肉厚の串"
+ },
+ {
+  "id": "tebasaki_tare",
+  "name": "手羽先（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "手羽先たれ",
+   "てばさきたれ",
+   "てば先たれ",
+   "手羽たれ"
+  ],
+  "description": "片手で食べられる手羽先のたれ"
+ },
+ {
+  "id": "tebasaki_shio",
+  "name": "手羽先（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "手羽先塩",
+   "てばさき塩",
+   "てば先塩",
+   "手羽塩"
+  ],
+  "description": "手羽先の塩焼き"
+ },
+ {
+  "id": "mitare",
+  "name": "みたれ（もも肉）",
+  "category": "焼鳥",
+  "aliases": [
+   "みたれ",
+   "ミタレ",
+   "もも肉のたれ"
+  ],
+  "description": "もも肉のたれ串"
+ },
+ {
+  "id": "kimo_tare",
+  "name": "きも（レバー）",
+  "category": "焼鳥",
+  "aliases": [
+   "きも",
+   "レバー",
+   "きもたれ",
+   "ればー"
+  ],
+  "description": "濃厚で臭みのないレバー串"
+ },
+ {
+  "id": "kimo_yaki",
+  "name": "きも焼（塩ごま油添え）",
+  "category": "焼鳥",
+  "aliases": [
+   "きも焼",
+   "レバー塩ごま油",
+   "きも塩ごま油"
+  ],
+  "description": "ごま油でいただくレバー"
+ },
+ {
+  "id": "tsukune_cheese",
+  "name": "つくねチーズ焼",
+  "category": "焼鳥",
+  "aliases": [
+   "つくねチーズ",
+   "チーズつくね",
+   "つくねちーず"
+  ],
+  "description": "つくねにチーズと大葉"
+ },
+ {
+  "id": "tsukune_tare",
+  "name": "つくね（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "つくねたれ",
+   "つくね",
+   "ツクネ"
+  ],
+  "description": "定番のつくねをたれで"
+ },
+ {
+  "id": "tsukune_shio",
+  "name": "つくね（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "つくね塩",
+   "ツクネ塩"
+  ],
+  "description": "つくねを塩で"
+ },
+ {
+  "id": "kawa_tare",
+  "name": "かわ（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "かわたれ",
+   "皮たれ",
+   "かわ",
+   "とりかわ",
+   "鳥皮"
+  ],
+  "description": "鶏皮のたれ焼き"
+ },
+ {
+  "id": "kawa_shio",
+  "name": "かわ（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "かわ塩",
+   "皮塩",
+   "とりかわ塩"
+  ],
+  "description": "鶏皮をカリッと塩焼き"
+ },
+ {
+  "id": "heart_tare",
+  "name": "ハート（たれ）",
+  "category": "焼鳥",
+  "aliases": [
+   "ハートたれ",
+   "はーとたれ",
+   "ハツたれ",
+   "ハツ"
+  ],
+  "description": "心臓の串、たれ"
+ },
+ {
+  "id": "heart_shio",
+  "name": "ハート（塩）",
+  "category": "焼鳥",
+  "aliases": [
+   "ハート塩",
+   "はーと塩",
+   "ハツ塩"
+  ],
+  "description": "心臓の串、塩"
+ },
+ {
+  "id": "sankaku",
+  "name": "三角（ぼんじり）",
+  "category": "焼鳥",
+  "aliases": [
+   "三角",
+   "ぼんじり",
+   "ボンジリ",
+   "さんかく"
+  ],
+  "description": "脂が乗った尾の付け根"
+ },
+ {
+  "id": "sunazuri",
+  "name": "砂ずり（砂肝）",
+  "category": "焼鳥",
+  "aliases": [
+   "砂ずり",
+   "砂肝",
+   "すなぎも",
+   "すなずり",
+   "砂ズリ"
+  ],
+  "description": "コリコリ食感の砂肝"
+ },
+ {
+  "id": "sasami_shio",
+  "name": "ささみ塩焼（わさび添え）",
+  "category": "焼鳥",
+  "aliases": [
+   "ささみ",
+   "ササミ",
+   "ささみ塩",
+   "ささみわさび"
+  ],
+  "description": "淡泊なささみにわさび"
+ },
+ {
+  "id": "yagen_nankotsu",
+  "name": "やげんなんこつ",
+  "category": "焼鳥",
+  "aliases": [
+   "やげん",
+   "なんこつ",
+   "軟骨",
+   "ナンコツ",
+   "やげん軟骨"
+  ],
+  "description": "胸骨の軟骨、コリコリ"
+ },
+ {
+  "id": "seseri",
+  "name": "せせり",
+  "category": "焼鳥",
+  "aliases": [
+   "せせり",
+   "セセリ",
+   "首肉"
+  ],
+  "description": "首まわりの肉、ジューシー"
+ },
+ {
+  "id": "piman_nikuzume",
+  "name": "ピーマン肉詰（ポン酢味）",
+  "category": "焼鳥",
+  "aliases": [
+   "ピーマン肉詰め",
+   "ピーマン肉詰",
+   "肉詰めピーマン",
+   "ピーマン"
+  ],
+  "description": "ピーマンにつくねを詰めた串"
+ },
+ {
+  "id": "mune_mentai_mayo",
+  "name": "むね明太マヨ焼",
+  "category": "焼鳥",
+  "aliases": [
+   "明太マヨ",
+   "むね明太",
+   "むね明太マヨ",
+   "めんたいマヨ"
+  ],
+  "description": "むね肉に明太マヨ"
+ },
+ {
+  "id": "mochi_cheese",
+  "name": "もちもちチーズ焼",
+  "category": "焼鳥",
+  "aliases": [
+   "もちチーズ",
+   "餅チーズ",
+   "もちもちチーズ",
+   "チーズ焼"
+  ],
+  "description": "もちとチーズのたれ焼き"
+ },
+ {
+  "id": "gyu_kushi",
+  "name": "牛串焼",
+  "category": "焼鳥",
+  "aliases": [
+   "牛串",
+   "ぎゅうくし",
+   "牛串焼き"
+  ],
+  "description": "牛肉にガーリックと果実の串"
+ },
+ {
+  "id": "butabara_kushi",
+  "name": "豚バラ串焼",
+  "category": "焼鳥",
+  "aliases": [
+   "豚バラ",
+   "ぶたばら",
+   "豚バラ串",
+   "豚ばら串"
+  ],
+  "description": "豚バラ肉の串"
+ },
+ {
+  "id": "oyadori_aburi",
+  "name": "親鶏炙り焼マヨサラダ",
+  "category": "焼鳥",
+  "aliases": [
+   "親鶏",
+   "親鶏炙り",
+   "おやどり",
+   "親鶏マヨサラダ"
+  ],
+  "description": "親鶏を炙ってマヨサラダ仕立て"
+ },
+ {
+  "id": "edamame",
+  "name": "国産枝豆",
+  "category": "一品",
+  "aliases": [
+   "枝豆",
+   "えだまめ",
+   "エダマメ",
+   "枝まめ"
+  ],
+  "description": "塩ゆでの枝豆"
+ },
+ {
+  "id": "cabbage",
+  "name": "キャベツ盛",
+  "category": "一品",
+  "aliases": [
+   "キャベツ",
+   "きゃべつ",
+   "キャベツ盛り",
+   "お通しのキャベツ"
+  ],
+  "description": "おかわり自由のキャベツ"
+ },
+ {
+  "id": "shiodare_kyuri",
+  "name": "塩だれキューリ",
+  "category": "一品",
+  "aliases": [
+   "きゅうり",
+   "キュウリ",
+   "塩だれきゅうり",
+   "きゅうりの塩だれ",
+   "胡瓜"
+  ],
+  "description": "塩だれで和えたきゅうり"
+ },
+ {
+  "id": "negi_shiokonbu",
+  "name": "超！白ねぎ塩こんぶ",
+  "category": "一品",
+  "aliases": [
+   "白ねぎ",
+   "白ネギ",
+   "ねぎ塩こんぶ",
+   "塩こんぶねぎ",
+   "ねぎ塩昆布"
+  ],
+  "description": "白ねぎに塩昆布"
+ },
+ {
+  "id": "horumon_negi",
+  "name": "ホルモンねぎ盛ポン酢",
+  "category": "一品",
+  "aliases": [
+   "ホルモンねぎ",
+   "ホルモンポン酢",
+   "ほるもん",
+   "ホルモン"
+  ],
+  "description": "ホルモンとねぎのポン酢"
+ },
+ {
+  "id": "ajitsuke_tamago",
+  "name": "味付煮玉子",
+  "category": "一品",
+  "aliases": [
+   "煮玉子",
+   "にたまご",
+   "味玉",
+   "煮卵",
+   "あじたま"
+  ],
+  "description": "味のしみた煮玉子"
+ },
+ {
+  "id": "tako_wasabi",
+  "name": "蛸わさび",
+  "category": "一品",
+  "aliases": [
+   "たこわさ",
+   "タコわさ",
+   "蛸わさ",
+   "たこわさび"
+  ],
+  "description": "蛸にわさびを効かせた小鉢"
+ },
+ {
+  "id": "changja",
+  "name": "トリキのチャンジャ",
+  "category": "一品",
+  "aliases": [
+   "チャンジャ",
+   "ちゃんじゃ"
+  ],
+  "description": "ピリ辛のたら胃の塩辛"
+ },
+ {
+  "id": "yamaimo_teppan",
+  "name": "ふんわり山芋の鉄板焼",
+  "category": "一品",
+  "aliases": [
+   "山芋鉄板焼",
+   "山芋",
+   "やまいも",
+   "山芋の鉄板焼",
+   "山芋焼き"
+  ],
+  "description": "ふわふわの山芋焼き"
+ },
+ {
+  "id": "potato_salad",
+  "name": "ポテトサラダ",
+  "category": "一品",
+  "aliases": [
+   "ポテサラ",
+   "ぽてさら",
+   "ポテトサラダ",
+   "明太ポテサラ"
+  ],
+  "description": "明太入りのポテトサラダ"
+ },
+ {
+  "id": "wafu_tori_potesara",
+  "name": "和風とりポテトサラダ",
+  "category": "一品",
+  "aliases": [
+   "和風ポテサラ",
+   "とりポテサラ",
+   "和風ポテトサラダ"
+  ],
+  "description": "鶏入り和風ポテサラ"
+ },
+ {
+  "id": "potato_fry",
+  "name": "ポテトフライ",
+  "category": "一品",
+  "aliases": [
+   "ポテト",
+   "フライドポテト",
+   "ぽてと",
+   "ポテフラ"
+  ],
+  "description": "定番のフライドポテト"
+ },
+ {
+  "id": "tori_karaage",
+  "name": "トリキの唐揚",
+  "category": "一品",
+  "aliases": [
+   "唐揚げ",
+   "からあげ",
+   "から揚げ",
+   "唐揚",
+   "カラアゲ",
+   "鳥の唐揚げ",
+   "トリキの唐揚げ",
+   "とりのから揚げ"
+  ],
+  "description": "利尻昆布とあごの旨味がきいた鶏むね肉の唐揚"
+ },
+ {
+  "id": "chicken_nanban",
+  "name": "チキン南蛮",
+  "category": "一品",
+  "aliases": [
+   "南蛮",
+   "チキンなんばん",
+   "なんばん"
+  ],
+  "description": "タルタルをかけた鶏の南蛮"
+ },
+ {
+  "id": "tori_ten",
+  "name": "とり天（梅肉ソース添え）",
+  "category": "一品",
+  "aliases": [
+   "とり天",
+   "鶏天",
+   "トリ天",
+   "とりてん"
+  ],
+  "description": "衣がサクサクの鶏天"
+ },
+ {
+  "id": "camembert_croquette",
+  "name": "カマンベールコロッケ",
+  "category": "一品",
+  "aliases": [
+   "カマンベール",
+   "コロッケ",
+   "カマンベールコロッケ",
+   "かまんべーる"
+  ],
+  "description": "とろけるチーズ入りコロッケ"
+ },
+ {
+  "id": "hiza_nankotsu_karaage",
+  "name": "ひざなんこつ唐揚",
+  "category": "一品",
+  "aliases": [
+   "ひざなんこつ",
+   "膝軟骨",
+   "ひざ軟骨唐揚げ"
+  ],
+  "description": "ひざ軟骨の唐揚"
+ },
+ {
+  "id": "torikawa_chips",
+  "name": "鶏皮チップ",
+  "category": "一品",
+  "aliases": [
+   "皮チップ",
+   "とりかわチップ",
+   "鶏皮チップス",
+   "かわチップ"
+  ],
+  "description": "カリカリの鶏皮スナック"
+ },
+ {
+  "id": "tori_chicken_katsu_atama",
+  "name": "鳥たれかつ丼の頭",
+  "category": "一品",
+  "aliases": [
+   "かつ丼の頭",
+   "たれかつの頭",
+   "とりたれかつ",
+   "たれかつ"
+  ],
+  "description": "たれかつ丼の具だけ"
+ },
+ {
+  "id": "kimchi",
+  "name": "キムチ",
+  "category": "一品",
+  "aliases": [
+   "きむち",
+   "白菜キムチ"
+  ],
+  "description": "ピリ辛の白菜キムチ"
+ },
+ {
+  "id": "hiyayakko",
+  "name": "冷奴",
+  "category": "一品",
+  "aliases": [
+   "ひややっこ",
+   "冷やっこ",
+   "豆腐"
+  ],
+  "description": "薬味をのせた冷奴"
+ },
+ {
+  "id": "tamagoyaki",
+  "name": "だし巻き玉子",
+  "category": "一品",
+  "aliases": [
+   "だし巻き",
+   "出汁巻き",
+   "だしまき",
+   "卵焼き",
+   "玉子焼き"
+  ],
+  "description": "ふんわりだし巻き"
+ },
+ {
+  "id": "nankotsu_karaage",
+  "name": "なんこつ唐揚げ",
+  "category": "一品",
+  "aliases": [
+   "軟骨のから揚げ",
+   "なんこつから揚げ",
+   "軟骨唐揚げ"
+  ],
+  "description": "軟骨の唐揚げ"
+ },
+ {
+  "id": "ika_geso",
+  "name": "いか天",
+  "category": "一品",
+  "aliases": [
+   "イカ天",
+   "いかてん",
+   "いか"
+  ],
+  "description": "サクサクのいか天"
+ },
+ {
+  "id": "sasami_katsu",
+  "name": "ささみチーズカツ",
+  "category": "一品",
+  "aliases": [
+   "ささみカツ",
+   "チーズカツ",
+   "ささみチーズ"
+  ],
+  "description": "チーズ入りささみカツ"
+ },
+ {
+  "id": "onion_sliced",
+  "name": "オニオンスライス",
+  "category": "一品",
+  "aliases": [
+   "オニスラ",
+   "玉ねぎスライス",
+   "オニオンサラダ"
+  ],
+  "description": "さっぱりオニオン"
+ },
+ {
+  "id": "caesar_salad",
+  "name": "シーザーサラダ",
+  "category": "一品",
+  "aliases": [
+   "シーザー",
+   "サラダ",
+   "しーざーさらだ"
+  ],
+  "description": "シーザードレッシングのサラダ"
+ },
+ {
+  "id": "tomato_slice",
+  "name": "トマトスライス",
+  "category": "一品",
+  "aliases": [
+   "トマト",
+   "とまと",
+   "冷やしトマト"
+  ],
+  "description": "冷えたトマト"
+ },
+ {
+  "id": "agedashi_tofu",
+  "name": "揚げ出し豆腐",
+  "category": "一品",
+  "aliases": [
+   "揚げだし",
+   "あげだし豆腐",
+   "揚げ出し"
+  ],
+  "description": "出汁をかけた揚げ出し豆腐"
+ },
+ {
+  "id": "tori_kamameshi",
+  "name": "とり釜飯",
+  "category": "ご飯もの",
+  "aliases": [
+   "釜飯",
+   "かまめし",
+   "鳥釜飯",
+   "とりかま",
+   "釜めし"
+  ],
+  "description": "鶏ガラスープで炊く釜飯。約30分"
+ },
+ {
+  "id": "tori_paitan_men",
+  "name": "とり白湯めん",
+  "category": "ご飯もの",
+  "aliases": [
+   "白湯麺",
+   "白湯めん",
+   "とり白湯",
+   "パイタン",
+   "とりぱいたん"
+  ],
+  "description": "鶏白湯スープの麺"
+ },
+ {
+  "id": "tori_zosui",
+  "name": "とり雑炊",
+  "category": "ご飯もの",
+  "aliases": [
+   "雑炊",
+   "ぞうすい",
+   "とりぞうすい"
+  ],
+  "description": "鶏出汁の雑炊"
+ },
+ {
+  "id": "gohan_set",
+  "name": "ご飯セット（温玉添え）",
+  "category": "ご飯もの",
+  "aliases": [
+   "ご飯セット",
+   "ごはんセット",
+   "ライス",
+   "白ご飯",
+   "ご飯",
+   "温玉ご飯"
+  ],
+  "description": "ご飯と温泉玉子のセット"
+ },
+ {
+  "id": "toriuma_don_tare",
+  "name": "鶏旨丼（タレ）",
+  "category": "ご飯もの",
+  "aliases": [
+   "鶏旨丼",
+   "とりうま丼",
+   "鶏旨丼たれ",
+   "とりうま丼たれ"
+  ],
+  "description": "鶏旨丼のたれ"
+ },
+ {
+  "id": "toriuma_don_shio",
+  "name": "鶏旨丼（塩）",
+  "category": "ご飯もの",
+  "aliases": [
+   "鶏旨丼塩",
+   "とりうま丼塩"
+  ],
+  "description": "鶏旨丼の塩"
+ },
+ {
+  "id": "tori_tarekatsu_don",
+  "name": "鳥たれかつ丼",
+  "category": "ご飯もの",
+  "aliases": [
+   "かつ丼",
+   "たれかつ丼",
+   "鳥かつ丼",
+   "とりかつ丼"
+  ],
+  "description": "たれのかかった鶏かつ丼"
+ },
+ {
+  "id": "tori_shio_tamago_ramen",
+  "name": "鶏塩玉子ラーメン",
+  "category": "ご飯もの",
+  "aliases": [
+   "塩ラーメン",
+   "鶏塩ラーメン",
+   "玉子ラーメン",
+   "ラーメン"
+  ],
+  "description": "塩味の鶏ラーメン"
+ },
+ {
+  "id": "onigiri_yaki",
+  "name": "焼きおにぎり",
+  "category": "ご飯もの",
+  "aliases": [
+   "焼おにぎり",
+   "やきおにぎり",
+   "おにぎり"
+  ],
+  "description": "香ばしい焼きおにぎり"
+ },
+ {
+  "id": "ochazuke",
+  "name": "お茶漬け",
+  "category": "ご飯もの",
+  "aliases": [
+   "おちゃづけ",
+   "茶漬け",
+   "だし茶漬け"
+  ],
+  "description": "〆のお茶漬け"
+ },
+ {
+  "id": "choco_parfait",
+  "name": "チョコパフェ（チュロ添え）",
+  "category": "デザート",
+  "aliases": [
+   "チョコパフェ",
+   "ちょこぱふぇ",
+   "パフェ"
+  ],
+  "description": "チュロを添えたチョコパフェ"
+ },
+ {
+  "id": "catalana",
+  "name": "カタラーナアイス",
+  "category": "デザート",
+  "aliases": [
+   "カタラーナ",
+   "かたらーな"
+  ],
+  "description": "焦がしカスタード風アイス"
+ },
+ {
+  "id": "choco_milk",
+  "name": "魅惑のチョコレートみるく",
+  "category": "デザート",
+  "aliases": [
+   "チョコミルク",
+   "チョコレートミルク",
+   "ちょこみるく"
+  ],
+  "description": "濃厚チョコのミルクデザート"
+ },
+ {
+  "id": "churro_caramel",
+  "name": "チュロ（キャラメル）",
+  "category": "デザート",
+  "aliases": [
+   "チュロキャラメル",
+   "キャラメルチュロ"
+  ],
+  "description": "キャラメルのチュロ"
+ },
+ {
+  "id": "churro_ichigo",
+  "name": "チュロ（いちご）",
+  "category": "デザート",
+  "aliases": [
+   "チュロいちご",
+   "いちごチュロ",
+   "苺チュロ"
+  ],
+  "description": "いちごのチュロ"
+ },
+ {
+  "id": "churro_choco",
+  "name": "チュロ（チョコ）",
+  "category": "デザート",
+  "aliases": [
+   "チュロチョコ",
+   "チョコチュロ"
+  ],
+  "description": "チョコのチュロ"
+ },
+ {
+  "id": "dome_ice_ichigo",
+  "name": "鳥貴ドームアイス（いちご）",
+  "category": "デザート",
+  "aliases": [
+   "ドームアイス",
+   "ドームアイスいちご",
+   "いちごアイス",
+   "アイス"
+  ],
+  "description": "ドーム型のいちごアイス"
+ },
+ {
+  "id": "vanilla_ice",
+  "name": "バニラアイス",
+  "category": "デザート",
+  "aliases": [
+   "バニラ",
+   "ばにらアイス"
+  ],
+  "description": "シンプルなバニラ"
+ },
+ {
+  "id": "nama_beer",
+  "name": "生ビール",
+  "category": "ドリンク",
+  "aliases": [
+   "生",
+   "ナマ",
+   "なま",
+   "生中",
+   "なま中",
+   "なまちゅう",
+   "ビール",
+   "とりあえず生",
+   "生ビ",
+   "生びー",
+   "生ジョッキ"
+  ],
+  "description": "ジョッキの生ビール"
+ },
+ {
+  "id": "bottle_beer",
+  "name": "瓶ビール",
+  "category": "ドリンク",
+  "aliases": [
+   "瓶",
+   "びんビール",
+   "ボトルビール"
+  ],
+  "description": "瓶入りのビール"
+ },
+ {
+  "id": "kuro_nama",
+  "name": "黒生ビール",
+  "category": "ドリンク",
+  "aliases": [
+   "黒ビール",
+   "黒生",
+   "くろなま"
+  ],
+  "description": "黒ビール"
+ },
+ {
+  "id": "non_alc_beer",
+  "name": "ノンアルコールビール",
+  "category": "ドリンク",
+  "aliases": [
+   "ノンアルビール",
+   "ノンアル",
+   "のんある"
+  ],
+  "description": "アルコール無しのビール風"
+ },
+ {
+  "id": "highball",
+  "name": "ハイボール",
+  "category": "ドリンク",
+  "aliases": [
+   "ハイボ",
+   "はいぼーる",
+   "ウイスキーソーダ",
+   "角ハイ"
+  ],
+  "description": "ウイスキーのソーダ割り"
+ },
+ {
+  "id": "ginger_highball",
+  "name": "ジンジャーハイボール",
+  "category": "ドリンク",
+  "aliases": [
+   "ジンジャーハイ",
+   "ジンハイ",
+   "ジンジャー割り"
+  ],
+  "description": "ジンジャーエールで割ったハイボール"
+ },
+ {
+  "id": "lemon_sour",
+  "name": "レモンサワー",
+  "category": "ドリンク",
+  "aliases": [
+   "レモンサワー",
+   "レモンさわー",
+   "レモンサレー",
+   "レモン酎ハイ",
+   "レモンチューハイ",
+   "レサワ",
+   "れもんさわー"
+  ],
+  "description": "定番のレモンサワー"
+ },
+ {
+  "id": "lime_sour",
+  "name": "ライムサワー",
+  "category": "ドリンク",
+  "aliases": [
+   "ライムさわー",
+   "ライム酎ハイ",
+   "らいむさわー"
+  ],
+  "description": "ライムのサワー"
+ },
+ {
+  "id": "grapefruit_sour",
+  "name": "グレープフルーツサワー",
+  "category": "ドリンク",
+  "aliases": [
+   "グレフルサワー",
+   "グレサワ",
+   "グレープフルーツ酎ハイ",
+   "グレフル"
+  ],
+  "description": "グレープフルーツのサワー"
+ },
+ {
+  "id": "ume_sour",
+  "name": "梅サワー",
+  "category": "ドリンク",
+  "aliases": [
+   "梅酎ハイ",
+   "うめさわー",
+   "梅さわー"
+  ],
+  "description": "梅のサワー"
+ },
+ {
+  "id": "oolong_hai",
+  "name": "烏龍ハイ",
+  "category": "ドリンク",
+  "aliases": [
+   "ウーロンハイ",
+   "うーろんはい",
+   "烏龍割り"
+  ],
+  "description": "ウーロン茶割り"
+ },
+ {
+  "id": "jasmine_hai",
+  "name": "ジャスミンハイ",
+  "category": "ドリンク",
+  "aliases": [
+   "ジャスミン割り",
+   "じゃすみんはい"
+  ],
+  "description": "ジャスミン茶割り"
+ },
+ {
+  "id": "kaku_highball_melon",
+  "name": "メロンサワー",
+  "category": "ドリンク",
+  "aliases": [
+   "めろんさわー",
+   "メロン酎ハイ"
+  ],
+  "description": "メロンのサワー"
+ },
+ {
+  "id": "kokuto_sour",
+  "name": "黒糖梅酒",
+  "category": "ドリンク",
+  "aliases": [
+   "梅酒",
+   "うめしゅ",
+   "黒糖うめ酒",
+   "梅酒ロック",
+   "梅酒ソーダ"
+  ],
+  "description": "黒糖入り梅酒"
+ },
+ {
+  "id": "shochu_imo",
+  "name": "芋焼酎",
+  "category": "ドリンク",
+  "aliases": [
+   "いも焼酎",
+   "いもしょうちゅう",
+   "焼酎芋"
+  ],
+  "description": "芋の焼酎"
+ },
+ {
+  "id": "sake_cold",
+  "name": "日本酒（冷）",
+  "category": "ドリンク",
+  "aliases": [
+   "日本酒",
+   "にほんしゅ",
+   "冷酒",
+   "れいしゅ",
+   "おさけ"
+  ],
+  "description": "冷やの日本酒"
+ },
+ {
+  "id": "highball_coke",
+  "name": "コークハイ",
+  "category": "ドリンク",
+  "aliases": [
+   "コークハイ",
+   "こーくはい"
+  ],
+  "description": "コーラ割り"
+ },
+ {
+  "id": "cassis_orange",
+  "name": "カシスオレンジ",
+  "category": "ドリンク",
+  "aliases": [
+   "カシオレ",
+   "かしすおれんじ"
+  ],
+  "description": "甘いカクテル"
+ },
+ {
+  "id": "peach_oolong",
+  "name": "ピーチウーロン",
+  "category": "ドリンク",
+  "aliases": [
+   "ピーチウーロン",
+   "ぴーちうーろん"
+  ],
+  "description": "ももとウーロン茶のカクテル"
+ },
+ {
+  "id": "makkori",
+  "name": "マッコリ",
+  "category": "ドリンク",
+  "aliases": [
+   "まっこり",
+   "韓国マッコリ"
+  ],
+  "description": "甘めのマッコリ"
+ },
+ {
+  "id": "oolong_tea",
+  "name": "ウーロン茶",
+  "category": "ドリンク",
+  "aliases": [
+   "烏龍茶",
+   "うーろんちゃ",
+   "ウーロン"
+  ],
+  "description": "ソフトドリンク"
+ },
+ {
+  "id": "cola",
+  "name": "コーラ",
+  "category": "ドリンク",
+  "aliases": [
+   "こーら",
+   "コカコーラ"
+  ],
+  "description": "炭酸飲料"
+ },
+ {
+  "id": "ginger_ale",
+  "name": "ジンジャーエール",
+  "category": "ドリンク",
+  "aliases": [
+   "ジンジャエール",
+   "じんじゃーえーる"
+  ],
+  "description": "辛口のジンジャーエール"
+ },
+ {
+  "id": "orange_juice",
+  "name": "オレンジジュース",
+  "category": "ドリンク",
+  "aliases": [
+   "オレンジ",
+   "オレジュ",
+   "おれんじじゅーす"
+  ],
+  "description": "果汁のジュース"
+ },
+ {
+  "id": "calpis",
+  "name": "カルピス",
+  "category": "ドリンク",
+  "aliases": [
+   "カルピスソーダ",
+   "かるぴす"
+  ],
+  "description": "乳酸飲料"
+ }
+]

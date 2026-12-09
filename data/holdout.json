@@ -1,0 +1,16 @@
+{
+ "seed": 20261209,
+ "note": "チューニングには使わない。real_*(order01)は常に別枠で報告。",
+ "ids": [
+  "cancel_2",
+  "chitchat_1",
+  "multi_2",
+  "non_order_2",
+  "ops_fix_2",
+  "ops_qty_1",
+  "ops_replace_1",
+  "ops_swap_risk_1",
+  "qty_fix_2",
+  "single_2"
+ ]
+}

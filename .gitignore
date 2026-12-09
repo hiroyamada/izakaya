@@ -1,0 +1,13 @@
+.env
+node_modules
+.cache
+logs
+# ユーザーの声（公開するか未決定）
+data/test_audio/
+# 一時ファイル・スクリーンショットの作業用（README が使う ui-*.png だけ残す）
+playground/
+screenshots/*
+!screenshots/ui-*.png
+*.tmp
+*.log
+.DS_Store

@@ -1,0 +1,27 @@
+{
+  "name": "izakaya-voice-order",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "居酒屋 音声リアルタイム注文デモ (Soniox / Web Speech + TypeSafe Jev, cart モード)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "ESTIMATOR=${ESTIMATOR:-cart} tsx src/server.ts",
+    "eval": "tsx src/eval.ts",
+    "ping": "tsx src/ping.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "eval:ops": "tsx src/eval-ops.ts",
+    "eval:all": "tsx scripts/eval-all.ts"
+  },
+  "dependencies": {
+    "@typesafe-ai/sdk": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

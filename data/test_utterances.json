@@ -1,0 +1,677 @@
+[
+  {
+    "id": "single_1",
+    "category": "single",
+    "utterance": "すみません、生ビールひとつください",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "single_2",
+    "category": "single",
+    "utterance": "唐揚げお願いします",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "single_3",
+    "category": "single",
+    "utterance": "枝豆ふたつください",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "single_4",
+    "category": "single",
+    "utterance": "ハイボールを一つお願いします",
+    "expected": [
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "multi_1",
+    "category": "multi",
+    "utterance": "生ふたつと枝豆あとねぎまタレで",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "multi_2",
+    "category": "multi",
+    "utterance": "レモンサワーとハイボールと唐揚げください",
+    "expected": [
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "multi_3",
+    "category": "multi",
+    "utterance": "ポテトフライとつくねたれとなんこつをひとつずつお願いします",
+    "expected": [
+      {
+        "id": "potato_fry",
+        "qty": 1
+      },
+      {
+        "id": "tsukune_tare",
+        "qty": 1
+      },
+      {
+        "id": "yagen_nankotsu",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "multi_4",
+    "category": "multi",
+    "utterance": "生ビール三つと砂肝と枝豆をお願いします",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 3
+      },
+      {
+        "id": "sunazuri",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "cancel_1",
+    "category": "cancel",
+    "utterance": "唐揚げと枝豆ください、あ、やっぱ唐揚げなしで",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "cancel_2",
+    "category": "cancel",
+    "utterance": "生ふたつとポテトフライ、いややっぱポテトフライはなしで",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "cancel_3",
+    "category": "cancel",
+    "utterance": "もも貴族焼をたれで、あ、やっぱりやめます。ハイボールください",
+    "expected": [
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "cancel_4",
+    "category": "cancel",
+    "utterance": "唐揚げふたつ、枝豆ひとつ、あ、やっぱ枝豆キャンセルで",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "qty_fix_1",
+    "category": "qty_fix",
+    "utterance": "生2つ、いやっ、3つ",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "id": "qty_fix_2",
+    "category": "qty_fix",
+    "utterance": "枝豆ひとつ、いや、ふたつにします",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "qty_fix_3",
+    "category": "qty_fix",
+    "utterance": "唐揚げ三つ、違う、ふたつください",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "qty_fix_4",
+    "category": "qty_fix",
+    "utterance": "ハイボール2杯、いやっ1杯でお願いします",
+    "expected": [
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "additive_1",
+    "category": "additive",
+    "utterance": "生2つ、あ、生もう1個",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "id": "additive_2",
+    "category": "additive",
+    "utterance": "枝豆ひとつください、あと枝豆もうひとつ",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "additive_3",
+    "category": "additive",
+    "utterance": "唐揚げふたつと、あ、唐揚げもうひとつ追加で",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "id": "additive_4",
+    "category": "additive",
+    "utterance": "レモンサワーひとつ、あとレモンサワーもう1杯",
+    "expected": [
+      {
+        "id": "lemon_sour",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "asr_error_1",
+    "category": "asr_error",
+    "utterance": "なま中ふたつください",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "asr_error_2",
+    "category": "asr_error",
+    "utterance": "ももきぞくをたれでひとつ",
+    "expected": [
+      {
+        "id": "momo_kizoku_tare",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "asr_error_3",
+    "category": "asr_error",
+    "utterance": "からあげえだまめ生",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      },
+      {
+        "id": "nama_beer",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "asr_error_4",
+    "category": "asr_error",
+    "utterance": "れさわ2つとからあげ",
+    "expected": [
+      {
+        "id": "lemon_sour",
+        "qty": 2
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "chitchat_1",
+    "category": "chitchat",
+    "utterance": "いやー今日は暑いですね、とりあえず生ふたつで",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "chitchat_2",
+    "category": "chitchat",
+    "utterance": "えーっと何にしようかな、うーん、じゃあ唐揚げと枝豆で",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "chitchat_3",
+    "category": "chitchat",
+    "utterance": "部長お疲れさまです、ここ来たかったんですよ、ハイボールひとつお願いします",
+    "expected": [
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "chitchat_4",
+    "category": "chitchat",
+    "utterance": "あの、そっちの人は何飲む？ ええと私はレモンサワーで",
+    "expected": [
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "non_order_1",
+    "category": "non_order",
+    "utterance": "唐揚げってどれくらいの量ですか？",
+    "expected": []
+  },
+  {
+    "id": "non_order_2",
+    "category": "non_order",
+    "utterance": "枝豆は辛いですか？",
+    "expected": []
+  },
+  {
+    "id": "non_order_3",
+    "category": "non_order",
+    "utterance": "ハイボールってどんなお酒ですか",
+    "expected": []
+  },
+  {
+    "id": "non_order_4",
+    "category": "non_order",
+    "utterance": "ここの名物って何ですか、つくねは入ってますか",
+    "expected": []
+  },
+  {
+    "id": "non_order_5",
+    "category": "non_order",
+    "utterance": "すみません、すみません、ちょっとお水もらえますか",
+    "expected": []
+  },
+  {
+    "id": "order01_ios",
+    "category": "real_ios_asr",
+    "audio": "order01",
+    "utterance": "ああママ 2つと唐揚げ 1個と枝豆あごめん生 3つあとハイボールで生 1個レモンサレー変更でお願いします。",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      },
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "order01_spoken",
+    "category": "real_spoken",
+    "audio": "order01",
+    "utterance": "あー生2つと唐揚げ 1個と枝豆あごめん生 3つあとハイボールで生 1個レモンサワー変更でお願いします。",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      },
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_fix_1",
+    "category": "ops_fix",
+    "utterance": "生ビール2つと枝豆、あごめん生3つ",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 3
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_fix_2",
+    "category": "ops_fix",
+    "utterance": "唐揚げください、あごめんふたつで",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "ops_replace_1",
+    "category": "ops_replace",
+    "utterance": "生3つとハイボール、生1個レモンサワー変更で",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      },
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_qty_1",
+    "category": "ops_qty_only",
+    "utterance": "枝豆お願いします、あやっぱ3個で",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "id": "ops_enum_1",
+    "category": "ops_enum",
+    "utterance": "生と枝豆とハイボール",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 1
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_asr_1",
+    "category": "ops_asr",
+    "utterance": "なま ふたつと えだまめ みっつ、からあげ ください",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 2
+      },
+      {
+        "id": "edamame",
+        "qty": 3
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_cancel_qty_1",
+    "category": "ops_cancel_qty",
+    "utterance": "唐揚げ3つとポテトフライ、唐揚げ1つなしで",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 2
+      },
+      {
+        "id": "potato_fry",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ops_swap_risk_1",
+    "category": "ops_swap_risk",
+    "utterance": "生2つと唐揚げ、あとハイボールで生1個レモンサワー変更で",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 1
+      },
+      {
+        "id": "tori_karaage",
+        "qty": 1
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      },
+      {
+        "id": "lemon_sour",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "units_1",
+    "category": "new_units",
+    "utterance": "砂肝4本",
+    "expected": [
+      {
+        "id": "sunazuri",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "units_2",
+    "category": "new_units",
+    "utterance": "枝豆2つ砂肝4本で",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      },
+      {
+        "id": "sunazuri",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "units_3",
+    "category": "new_units",
+    "utterance": "枝豆ふたつ砂肝よんほんで",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      },
+      {
+        "id": "sunazuri",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "seg_1",
+    "category": "new_seg",
+    "utterance": "枝豆 2つ砂肝 4本 で",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      },
+      {
+        "id": "sunazuri",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "seg_2",
+    "category": "new_seg",
+    "utterance": "枝豆2つ砂肝4本で",
+    "expected": [
+      {
+        "id": "edamame",
+        "qty": 2
+      },
+      {
+        "id": "sunazuri",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "seg_3",
+    "category": "new_seg",
+    "utterance": "生3つハイボール",
+    "expected": [
+      {
+        "id": "nama_beer",
+        "qty": 3
+      },
+      {
+        "id": "highball",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "seg_4",
+    "category": "new_seg",
+    "utterance": "唐揚げ2つ枝豆と砂肝3本",
+    "expected": [
+      {
+        "id": "tori_karaage",
+        "qty": 2
+      },
+      {
+        "id": "edamame",
+        "qty": 1
+      },
+      {
+        "id": "sunazuri",
+        "qty": 3
+      }
+    ]
+  }
+]
