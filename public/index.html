@@ -52,6 +52,7 @@
   #debug td, #debug th { padding:1px 10px; text-align:left; }
   label.opt { font-size:14px; color:var(--muted); display:flex; gap:6px; align-items:center; }
   #msg { color:#ffb4b4; font-size:16px; }
+  #privacy { padding:8px 24px 14px; font-size:12px; color:var(--muted); } #privacy[hidden] { display:none; }
   @media (min-width:900px) { main.menu-open { grid-template-columns: 1fr 1fr 1fr; } main.menu-open #transcript, main.menu-open #orders li { font-size:34px; } }
   @media (max-width:899px) {
     body { height:auto; min-height:100vh; display:block; }
@@ -80,6 +81,7 @@
     <label class="opt"><input type="checkbox" id="dbgOpt"> デバッグ</label>
     <label class="opt" id="provLabel"><input type="checkbox" id="provOpt" checked> 仮表示</label>
     <label class="opt" id="earlyLabel"><input type="checkbox" id="earlyOpt" checked> 早期確定</label>
+    <span id="quota" class="badge"></span>
     <button id="copyLog">ログをコピー</button>
     <input id="note" type="text" placeholder="メモ（期待した注文など）">
   </div>
@@ -94,6 +96,7 @@
   <section id="heardSec"><h2>聞き取り</h2><div id="transcript"><span class="final"></span><span class="interim"></span></div></section>
   <section id="menuSec" hidden><h2>メニュー</h2><div id="menuList"></div></section>
 </main>
+<footer id="privacy" hidden>音声は Soniox（または Google）、文字は OpenRouter 経由で TypeSafe に送信されます。ログは保存しません。</footer>
 <div id="debug">
   <div id="dbgStats"></div>
   <div id="saveNote"></div>
@@ -107,7 +110,7 @@ import { CartEngine } from "/cart.js";
 import { SonioxState, SonioxClient, buildStartConfig, pctile } from "/soniox.js";
 
 const $ = (id) => document.getElementById(id);
-const { config: CFG, menuCount, mock, model, endpoint, estimator, opsReplace, menu: MENU_NAMES, soniox: SX } = await (await fetch("/api/config")).json();
+const { config: CFG, menuCount, mock, model, endpoint, estimator, opsReplace, menu: MENU_NAMES, soniox: SX, limits: LIM } = await (await fetch("/api/config")).json();
 const DEBUG = new URLSearchParams(location.search).get("debug") === "1";
 document.body.classList.toggle("debug", DEBUG);
 const OPS = estimator === "ops";
@@ -251,6 +254,7 @@ async function fireCart(req) {
     const res = await fetch("/api/cart", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: req.cart, processed: req.processed, text: req.text, spec: req.spec }) });
     const d = await res.json();
     if (ep !== epoch) return;
+    if (res.status === 429 && onLimit(d.error)) return;
     if (!res.ok) throw new Error(d.error || res.status);
     stats.requests++; stats.latency = Math.round(performance.now() - t0);
     stats.tokens += d.usage?.input_tokens ?? 0;
@@ -322,7 +326,7 @@ function finishOrder() {
   if (items.length) {
     saveSession("order"); // 注文確定時のログ（reset 時の重複保存はしない）
     fetch("/api/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ cart: items, transcript, asr: asrMode }) })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); })
+      .then(async (r) => { if (r.status === 429) { onLimit((await r.json().catch(() => ({}))).error); return; } if (!r.ok) throw new Error("HTTP " + r.status); })
       .catch((e) => { $("saveNote").textContent = "注文の送信に失敗: " + e.message; });
   }
   stopMic();
@@ -452,13 +456,26 @@ function setupRec() {
   r0.onerror = (e) => { if (gen !== recGen) return; if (e.error !== "no-speech" && e.error !== "aborted") $("msg").textContent = "音声認識エラー: " + e.error; };
   r0.onend = () => { if (gen !== recGen) return; if (wantRestart) { try { r0.start(); } catch {} } else setRecording(false); };
 }
-function setRecording(on) { recording = on; $("rec").classList.toggle("on", on); $("mic").textContent = on ? "マイク停止" : "マイク開始"; }
+// ---------- 利用制限（サーバの 429 とクライアントの自動停止） ----------
+const LIMIT_MSG = { daily_budget: "本日の受付は終了しました。また明日お試しください。", session_limit: "このセッションの利用上限に達しました。しばらくしてからもう一度お試しください。", ip_limit: "アクセスが集中しています。しばらくしてからもう一度お試しください。" };
+let blocked = false, uttTimer = null;
+function onLimit(code) {
+  if (!LIMIT_MSG[code]) return false;
+  blocked = true; $("msg").textContent = LIMIT_MSG[code]; stopMic();
+  if (code === "daily_budget") $("mic").disabled = true;
+  return true;
+}
+function setRecording(on) {
+  recording = on; $("rec").classList.toggle("on", on); $("mic").textContent = on ? "マイク停止" : "マイク開始";
+  clearTimeout(uttTimer);
+  if (on && LIM?.enabled) uttTimer = setTimeout(() => { if (recording) { stopMic(); $("msg").textContent = `1回の録音は ${LIM.maxUtteranceS} 秒までです。続けるにはもう一度マイクを押してください。`; } }, LIM.maxUtteranceS * 1000);
+}
 // ---------- 音声認識 (Soniox) ----------
 function setSxStatus(s, d) {
   sxStatus = s; sxDetail = d ?? "";
   const b = $("sxStatus"); b.style.display = asrMode === "soniox" ? "" : "none";
   b.textContent = "Soniox: " + s + (d ? " (" + d + ")" : ""); b.classList.toggle("mock", s === "error");
-  if (s === "error" && d) $("msg").textContent = "Soniox エラー: " + d;
+  if (s === "error" && d && !onLimit(d)) $("msg").textContent = "Soniox エラー: " + d;
   renderDebug();
 }
 let sxFinTimer = null, sxLastSeg = "";
@@ -504,9 +521,10 @@ async function micSoniox() {
     return;
   }
   ignoreSx = false; sx = sxNew(); sstate.reset();
-  try { await sx.start(); setRecording(true); } catch (e) { $("msg").textContent = "Soniox 開始失敗: " + (e.message ?? e); }
+  try { await sx.start(); setRecording(true); } catch (e) { if (!onLimit(e.message)) $("msg").textContent = "Soniox 開始失敗: " + (e.message ?? e); }
 }
 $("mic").onclick = () => {
+  if (blocked && !recording && $("mic").disabled) return;
   if (!recording) saveSession("start");
   if (asrMode === "soniox") return micSoniox();
   if (!SR) { $("msg").textContent = "このブラウザは Web Speech API 非対応です。Chrome を使ってください。"; return; }
@@ -533,6 +551,14 @@ $("reset").onclick = () => {
     setTimeout(() => { if (!recording) return; setupRec(); try { rec.start(); } catch {} }, 200);
   }
 };
+// 利用制限の初期状態・フッター・残り枠（?debug=1 の開発パネル）
+if (LIM?.public) $("privacy").hidden = false;
+if (LIM?.dailyExhausted) onLimit("daily_budget");
+async function refreshQuota() {
+  try { const c = await (await fetch("/api/config")).json(); const l = c.limits, r = l?.remaining;
+    $("quota").textContent = !l?.enabled ? "制限: off" : `残り mic ${r?.micSec ?? "-"}s / 注文 ${r?.orders ?? "-"} / cart ${r?.carts ?? "-"} / IP cart ${r?.ipCartsPerH ?? "-"}${l.dailyExhausted ? " / 本日終了" : ""}`; } catch {}
+}
+if (DEBUG) { refreshQuota(); setInterval(refreshQuota, 10000); }
 // ASR の既定: Soniox が設定済みなら Soniox、無ければ Chrome（?debug=1 のセレクタで切替可）
 if (SX?.configured) { $("asr").value = "soniox"; $("asr").onchange(); }
 else if (!SR) $("msg").textContent = "このブラウザは Web Speech API 非対応です。Chrome で開いてください。";

@@ -92,3 +92,29 @@ export const CONFIG = {
   //  - 連続判定回数を 3 に上げる
 } as const;
 export type Config = typeof CONFIG;
+
+/** 公開時の利用制限の既定値（環境変数で上書き。src/limits.ts） */
+export const LIMIT_DEFAULTS = {
+  /** 1日(JST)の予算 USD（Jev の実コスト + Soniox 推定） */
+  DAILY_BUDGET_USD: 2,
+  /** Soniox 推定単価 USD/時間 */
+  SONIOX_USD_PER_HOUR: 0.12,
+  /** 一時キー発行ごとに予約する音声時間（秒） */
+  SONIOX_RESERVE_S: 60,
+  /** 1セッションのマイク累計の上限（分） */
+  SESSION_MIC_MIN: 10,
+  /** 1セッションの注文確定回数 */
+  SESSION_ORDERS: 20,
+  /** 1セッションの /api/cart 回数 */
+  SESSION_CARTS: 300,
+  /** 1回の発話（マイク連続）の最大秒数。クライアントは自動停止、サーバは超過分を拒否 */
+  MAX_UTTERANCE_S: 60,
+  /** IP ごと・1時間あたり */
+  IP_SESSIONS_PER_H: 10,
+  IP_CARTS_PER_H: 600,
+  IP_KEYS_PER_H: 10,
+  /** /api/cart の文字数上限 */
+  MAX_SEGMENT_CHARS: 200,
+  MAX_PROCESSED_CHARS: 2000,
+};
+export type LimitDefaults = typeof LIMIT_DEFAULTS;
